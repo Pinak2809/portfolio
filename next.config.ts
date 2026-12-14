@@ -23,6 +23,19 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ["lucide-react", "framer-motion"],
   },
 
+  // diary.pinakbuilds.work → PookiePages (private, Tailscale-only).
+  // Temporary (307) so the target can move back to the home server later.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "diary.pinakbuilds.work" }],
+        destination: "https://breathtaker.tailcd7d2a.ts.net/:path*",
+        permanent: false,
+      },
+    ];
+  },
+
   async headers() {
     return [
       {
